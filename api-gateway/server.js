@@ -1,4 +1,6 @@
-﻿const express = require('express');
+﻿// [RF04] Encaminha ações de orientação/acompanhamento do agente de IA após validação de autorização do usuário
+// [RF05] Consulta e retorna o status atualizado das solicitações de treinamento de modelos
+const express = require('express');
 const app = express();
 app.use(express.json());
 
