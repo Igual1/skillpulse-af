@@ -18,9 +18,9 @@ app.get('/health', (req, res) => {
   res.json({ status: 'UP', service: 'api-gateway', backend: BACKEND_URL, ml: ML_URL });
 });
 
-async function encaminhar(baseUrl, req, res) {
+async function encaminhar(baseUrl, req, res, targetPath = req.originalUrl) {
   try {
-    const targetUrl = `${baseUrl}${req.originalUrl}`;
+    const targetUrl = `${baseUrl}${targetPath}`;
     const options = { method: req.method, headers: { 'Content-Type': 'application/json' } };
     if (!['GET', 'HEAD'].includes(req.method) && req.body && Object.keys(req.body).length > 0) {
       options.body = JSON.stringify(req.body);
@@ -34,7 +34,10 @@ async function encaminhar(baseUrl, req, res) {
 }
 
 app.all('/api/*', (req, res) => encaminhar(BACKEND_URL, req, res));
-app.all('/ml/*', (req, res) => encaminhar(ML_URL, req, res));
+app.all('/ml/*', (req, res) => {
+  const caminhoMl = req.originalUrl.replace(/^\/ml/, '') || '/';
+  return encaminhar(ML_URL, req, res, caminhoMl);
+});
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`API Gateway a correr na porta ${PORT}`);

@@ -15,38 +15,38 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>SkillPulse AI</h1>
-    <p>Arquitetura Hexagonal Poliglota - API Gateway, Spring Boot e FastAPI</p>
-    <div class="card">
-      <h3>1. Estado dos Servicos</h3>
-      <button onclick="verificarSaude()">Verificar /health</button>
-      <pre id="out-health">A aguardar teste...</pre>
-    </div>
-    <div class="card">
-      <h3>2. Classificacao de Competencia (ML)</h3>
-      <input id="anos" type="number" value="3" min="0" placeholder="Anos exp." />
-      <input id="score" type="number" value="85" min="0" max="100" placeholder="Pontuacao" />
-      <button onclick="classificar()">Classificar via Gateway</button>
-      <pre id="out-ml">A aguardar teste...</pre>
-    </div>
+<div class="container">
+  <h1>SkillPulse AI</h1>
+  <p>Arquitetura Hexagonal Poliglota - API Gateway, Spring Boot e FastAPI</p>
+  <div class="card">
+    <h3>1. Estado dos Servicos</h3>
+    <button onclick="verificarSaude()">Verificar /health</button>
+    <pre id="out-health">A aguardar teste...</pre>
   </div>
-  <script>
-    const GW = 'http://localhost:8080';
-    async function verificarSaude() {
-      const r = await fetch(`${GW}/health`);
-      document.getElementById('out-health').textContent = JSON.stringify(await r.json(), null, 2);
-    }
-    async function classificar() {
-      const anosExperiencia = Number(document.getElementById('anos').value);
-      const pontuacaoAvaliacao = Number(document.getElementById('score').value);
-      const r = await fetch(`${GW}/api/classificar`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ anosExperiencia, pontuacaoAvaliacao })
-      });
-      document.getElementById('out-ml').textContent = JSON.stringify(await r.json(), null, 2);
-    }
-  </script>
+  <div class="card">
+    <h3>2. Classificacao de Competencia (ML)</h3>
+    <input id="anos" type="number" value="3" min="0" placeholder="Anos exp." />
+    <input id="score" type="number" value="85" min="0" max="100" placeholder="Pontuacao" />
+    <button onclick="classificar()">Classificar via Gateway</button>
+    <pre id="out-ml">A aguardar teste...</pre>
+  </div>
+</div>
+<script>
+  const GW = 'http://localhost:8080';
+  async function verificarSaude() {
+    const r = await fetch(`${GW}/health`);
+    document.getElementById('out-health').textContent = JSON.stringify(await r.json(), null, 2);
+  }
+  async function classificar() {
+    const anosExperiencia = Number(document.getElementById('anos').value);
+    const pontuacaoAvaliacao = Number(document.getElementById('score').value);
+    const r = await fetch(`${GW}/ml/classificar`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ anosExperiencia, pontuacaoAvaliacao })
+    });
+    document.getElementById('out-ml').textContent = JSON.stringify(await r.json(), null, 2);
+  }
+</script>
 </body>
 </html>
