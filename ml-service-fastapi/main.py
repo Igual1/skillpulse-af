@@ -3,6 +3,8 @@ from pydantic import BaseModel
 from pathlib import Path
 import uuid
 
+# [RF04] Lógica/suporte para orientação e acompanhamento sob autorização do usuário
+# [RF05] Exposição ou atualização do progresso/status das execuções de treinamento de modelos
 app = FastAPI(title="SkillPulse ML & RAG Service", version="1.0.0")
 
 class ClassificacaoRequest(BaseModel):
